@@ -1,0 +1,87 @@
+/* Language switcher (copied into the site by svashasan-deploy/i18n/build.py) */
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #E5E7EB;
+    border-radius: 9999px;
+    background: #FFFFFF;
+    color: #4B5563;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.lang-switch:hover { border-color: #9CA3AF; color: #111827; }
+.lang-switch:focus-within { outline: 2px solid #1E1A4D; outline-offset: 2px; }
+.lang-switch svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+}
+.lang-switch select {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    padding: 0 2px;
+    cursor: pointer;
+    outline: none;
+}
+/* Header: icon only, matching the help and account icons beside it.
+   The native menu sits invisibly over the globe, so a click still opens the language list. */
+.lang-switch--header {
+    position: relative;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #4B5563;
+}
+.lang-switch--header:hover { color: #111827; }
+.lang-switch--header svg { width: 20px; height: 20px; }
+/* Thinner header icons (1.5px lines, as in shop.html): language, help, account and menu */
+header .header-right-group svg,
+header .header-right-group svg * {
+    stroke-width: 1.5;
+}
+/* Smaller, darker header icons, set closer together */
+header .header-right-group > a,
+header .header-right-group > button,
+header .header-right-group > .lang-switch--header {
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    color: #1F2937;
+}
+header .header-right-group > a:hover,
+header .header-right-group > button:hover,
+header .header-right-group > .lang-switch--header:hover {
+    color: #000000;
+}
+header .header-right-group svg {
+    width: 20px !important;
+    height: 20px !important;
+}
+header .header-right-group {
+    gap: 2px !important;
+}
+.lang-switch--header select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
