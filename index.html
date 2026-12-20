@@ -403,6 +403,9 @@
     <script src="scripts/theme.js"></script>
 
     <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet">
     <style id="home-v2">
         /* Homepage redesign: tokens shared with research.svashasan.com and the Svashasan Account */
         :root { --hv-ink: #171a20; --hv-muted: #5c5e62; --hv-line: #ebebeb; --hv-surface: #f4f4f4; --hv-card: #ffffff;
@@ -411,6 +414,9 @@
         html.svh-dark { --hv-ink: #ececec; --hv-muted: #a3a3a3; --hv-line: #262626; --hv-surface: #141414; --hv-card: #121212; --hv-tile: #1a1a1a; --hv-tile-line: #2f2f2f; }
         html.svh-dark body.hv { background-color: #0b0b0b; }
         body.hv { color: var(--hv-ink); background: #ffffff; }
+        .hv-wordmark { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 600; font-size: 1.0625rem;
+                       letter-spacing: -0.015em; color: var(--hv-ink); white-space: nowrap; line-height: 1; }
+        @media (max-width: 359px) { .hv-wordmark { font-size: 0.95rem; } }
         .hv-wrap { max-width: 1216px; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
         .hv-mono { font-family: var(--hv-mono); letter-spacing: 0.06em; }
         .hv-eyebrow { font-family: var(--hv-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hv-muted); }
@@ -470,8 +476,9 @@
     <header class="fixed top-0 left-0 right-0 z-50 bg-white bg-opacity-80 backdrop-blur-md py-4 shadow-sm">
         <div class="container mx-auto flex items-center justify-between px-4 sm:px-6 gap-4">
             <!-- Logo -->
-            <a href="https://svashasan.com/" class="flex-shrink-0">
-                <img src="2.png" alt="Svashasan Logo" class="h-10 w-auto object-contain">
+            <a href="https://svashasan.com/" class="flex-shrink-0 inline-flex items-center gap-2.5" aria-label="Svashasan Labs home">
+                <img src="2.png" alt="" class="h-10 w-auto object-contain">
+                <span class="hv-wordmark">Svashasan Labs</span>
             </a>
             <nav class="hidden md:flex flex-1 justify-center min-w-0">
                 <ul class="flex flex-nowrap items-center gap-x-4 lg:gap-x-6 text-gray-600 font-medium text-sm lg:text-base whitespace-nowrap">
