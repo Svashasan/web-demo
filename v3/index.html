@@ -408,12 +408,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style id="home-v3">
-        /* Homepage v3. Accent from the Svashasan lotus (#e14337 to #f08d30), darkened for legible text */
-        :root { --hx-ink: #0a0a0a; --hx-body: #575757; --hx-muted: #6b6b6b; --hx-page: #ffffff; --hx-grey: #eaeaea; --hx-card: #ffffff;
-                --hx-line: #e3e3e3; --hx-accent: #c4502f; --hx-band: #a4502f; --hx-dim: #b0b0b0;
+        /* Homepage v3. Palette from svashasan.com: Tailwind gray scale and svashasanBlue #2563eb (hover blue-700);
+           dark values from /dark-mode.css (page #0F1115, text #F3F4F6 / #B6BCC6, blue #60A5FA). */
+        :root { --hx-ink: #111827; --hx-body: #4b5563; --hx-muted: #6b7280; --hx-page: #ffffff; --hx-grey: #f3f4f6; --hx-card: #ffffff;
+                --hx-line: #e5e7eb; --hx-accent: #2563eb; --hx-band: #1d4ed8; --hx-dim: #9ca3af;
                 --hx-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; --hx-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; }
-        html.svh-dark { --hx-ink: #f2f2f2; --hx-body: #b5b5b5; --hx-muted: #9a9a9a; --hx-page: #0b0b0b; --hx-grey: #161616; --hx-card: #1b1b1b;
-                        --hx-line: #2a2a2a; --hx-accent: #e0703f; --hx-band: #8f3f2a; --hx-dim: #4a4a4a; }
+        html.svh-dark { --hx-ink: #f3f4f6; --hx-body: #b6bcc6; --hx-muted: #9aa1ad; --hx-page: #0f1115; --hx-grey: #15181d; --hx-card: #1b1e25;
+                        --hx-line: #2a2f38; --hx-accent: #60a5fa; --hx-band: #1e40af; --hx-dim: #4b5260; }
         body.hx { background: var(--hx-page); color: var(--hx-ink); }
         /* index.html sets overflow-x: hidden on html AND body, which makes body a scroll container and stops position: sticky.
            html alone still clips the viewport horizontally. */
@@ -434,18 +435,20 @@
         .hx-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; height: 44px; padding: 0 1.25rem; border-radius: 8px;
                   font-weight: 500; font-size: .95rem; white-space: nowrap; transition: background-color .2s, color .2s, border-color .2s; }
         .hx-btn-ink { background: var(--hx-ink); color: var(--hx-page); }
-        .hx-btn-ink:hover { background: #2a2a2a; }
-        html.svh-dark .hx-btn-ink:hover { background: #d6d6d6; }
+        .hx-btn-ink:hover { background: #1f2937; }
+        html.svh-dark .hx-btn-ink:hover { background: #d1d5db; }
         .hx-btn-line { border: 1px solid var(--hx-line); color: var(--hx-ink); background: transparent; }
         .hx-btn-line:hover { border-color: var(--hx-ink); }
-        .hx-btn-white { background: #fff; color: #0a0a0a; }
-        .hx-btn-white:hover { background: #e9e9e9; }
+        .hx-btn-white { background: #fff; color: #111827; }
+        .hx-btn-white:hover { background: #f3f4f6; }
+        .hx-btn-blue { background: #2563eb; color: #fff; }
+        .hx-btn-blue:hover { background: #1d4ed8; }
         .hx-btn-ghost { border: 1px solid rgba(255,255,255,.32); color: #fff; }
         .hx-btn-ghost:hover { border-color: #fff; }
         .hx-link { color: var(--hx-accent); font-weight: 500; }
         .hx-link:hover { text-decoration: underline; text-underline-offset: 3px; }
         /* hero media */
-        .hx-media { position: relative; border-radius: 24px; overflow: hidden; background: #111; }
+        .hx-media { position: relative; border-radius: 24px; overflow: hidden; background: #111827; }
         .hx-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
         .hx-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.45)); pointer-events: none; }
         .hx-media-h { height: clamp(320px, 58vh, 520px); }
@@ -458,16 +461,18 @@
         .hx-words .hx-w { color: var(--hx-dim); transition: color .25s ease; }
         .hx-words .hx-w.on { color: var(--hx-ink); }
         /* black pillars */
-        .hx-black { background: #000; color: #fff; }
-        .hx-black .hx-body, .hx-black .hx-lead { color: #a8a8a8; }
-        .hx-black .hx-label { color: #8c8c8c; }
-        .hx-black .hx-rule { border-color: #262626; }
-        .hx-black .hx-link { color: #f08d5a; }
+        .hx-black { background: #0f1115; color: #fff; }
+        html.svh-dark .hx-black { background: #0a0b0e; }
+        .hx-black .hx-body, .hx-black .hx-lead { color: #b6bcc6; }
+        .hx-black .hx-label { color: #9aa1ad; }
+        .hx-black .hx-rule { border-color: #2a2f38; }
+        .hx-black .hx-link { color: #60a5fa; }
         .hx-rule { border-top: 1px solid var(--hx-line); }
         .hx-shot { background: #fff; border-radius: 16px; overflow: hidden; }
-        .hx-shot-dark { background: #0f0f0f; border: 1px solid #262626; border-radius: 16px; overflow: hidden; }
+        .hx-shot-dark { background: #15181d; border: 1px solid #2a2f38; border-radius: 16px; overflow: hidden; }
         /* grey section, rotating word, carousel */
         .hx-grey { background: var(--hx-grey); }
+        html:not(.svh-dark) .hx-grey { --hx-muted: #4b5563; }  /* gray-500 is 4.39:1 on gray-100; gray-600 passes */
         .hx-rot { position: relative; display: inline-grid; color: var(--hx-accent); }
         .hx-rot > span { grid-area: 1 / 1; transition: opacity .45s ease, transform .45s ease; white-space: nowrap; }
         .hx-rot > span:not(.on) { opacity: 0; transform: translateY(.35em); }
@@ -478,19 +483,19 @@
         .hx-track::-webkit-scrollbar { display: none; }
         .hx-track > * { scroll-snap-align: start; }
         .hx-card { background: var(--hx-card); border-radius: 16px; overflow: hidden; }
-        .hx-arrow { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; border: 1px solid #c4c4c4; color: var(--hx-ink); background: transparent; }
-        html.svh-dark .hx-arrow { border-color: #3a3a3a; }
+        .hx-arrow { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; border: 1px solid #d1d5db; color: var(--hx-ink); background: transparent; }
+        html.svh-dark .hx-arrow { border-color: #363c47; }
         .hx-arrow:hover:not(:disabled) { border-color: var(--hx-ink); }
         .hx-arrow:disabled { opacity: .35; cursor: default; }
         .hx-logo-box { display: inline-flex; align-items: center; height: 44px; }
         .hx-logo { height: 36px; width: auto; max-width: 130px; object-fit: contain; }
-        html.svh-dark .hx-logo-box { background: #f5f5f5; border-radius: 8px; padding: 4px 10px; }
+        html.svh-dark .hx-logo-box { background: #f3f4f6; border-radius: 8px; padding: 4px 10px; }
         /* FAQ */
         .hx-faq summary { list-style: none; cursor: pointer; }
         .hx-faq summary::-webkit-details-marker { display: none; }
         .hx-faq .hx-plus { transition: transform .25s ease; flex: none; margin-top: .2rem; }
         .hx-faq[open] .hx-plus { transform: rotate(45deg); }
-        /* warm band */
+        /* blue band */
         .hx-band { background: var(--hx-band); color: #fff; }
         .hx-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
         .hx-js .hx-reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
@@ -500,17 +505,17 @@
 
         /* ---------- Scroll choreography ---------- */
         /* Story. Without .hx-anim (reduced motion or no JavaScript) the scenes simply stack over the video. */
-        .hx-story { position: relative; background: #000; color: #fff; }
+        .hx-story { position: relative; background: #0f1115; color: #fff; }
         .hx-stage { position: relative; overflow: hidden; }
         .hx-stage-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-        .hx-shade { position: absolute; inset: 0; background: #000; opacity: .6; }
+        .hx-shade { position: absolute; inset: 0; background: #0b0d12; opacity: .6; }
         .hx-scene { position: relative; z-index: 2; padding: 9rem 0 4rem; }
         .hx-scene-0 { padding-top: 11rem; }
         .hx-story-big { font-size: clamp(1.6rem, 3.6vw, 3.2rem); line-height: 1.16; letter-spacing: -0.03em; font-weight: 400; padding: 0 1.25rem; }
         .hx-story-sub { font-size: clamp(1.02rem, 1.5vw, 1.3rem); line-height: 1.5; color: rgba(255,255,255,.78); padding: 0 1.25rem; }
         .hx-scene .hx-wrap .hx-story-sub { padding: 0; }
         .hx-story-word { font-size: clamp(3.2rem, 9vw, 8rem); font-weight: 400; letter-spacing: -0.045em; line-height: .95; color: rgba(255,255,255,.55); }
-        .hx-story-accent { font-size: clamp(2rem, 5vw, 4.25rem); font-weight: 400; letter-spacing: -0.035em; line-height: 1.04; color: #f4a477; }
+        .hx-story-accent { font-size: clamp(2rem, 5vw, 4.25rem); font-weight: 400; letter-spacing: -0.035em; line-height: 1.04; color: #93c5fd; }
         .hx-explore { display: none; }
         .hx-vbtn { left: 16px; right: auto; }
         .hx-anim .hx-story { height: 300vh; height: 300svh; }
@@ -543,7 +548,8 @@
         .hx-anim .hx-orbit-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; justify-content: center; padding: 72px 0 0; }
         .hx-anim .hx-tiles { display: block; position: absolute; left: 50%; top: calc(50% + 36px); width: 0; height: 0; }
         .hx-tile { position: absolute; left: 0; top: 0; width: var(--tile, 132px); aspect-ratio: 4 / 3; margin: calc(var(--tile, 132px) * -.375) 0 0 calc(var(--tile, 132px) * -.5);
-                   border-radius: 10px; overflow: hidden; background: #d9d9d9; box-shadow: 0 10px 30px rgba(0,0,0,.12); will-change: transform, opacity; }
+                   border-radius: 10px; overflow: hidden; background: #e5e7eb; box-shadow: 0 10px 30px rgba(17,24,39,.12); will-change: transform, opacity; }
+        html.svh-dark .hx-tile { background: #1b1e25; }
         .hx-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
         @media (max-width: 767px) { .hx-tile { --tile: 86px; border-radius: 8px; } }
         .hx-orbit-copy { position: relative; z-index: 200; }
@@ -552,8 +558,8 @@
         .hx-rot > span { transition: transform .7s cubic-bezier(.16,.84,.24,1), opacity .5s ease; }
         .hx-rot > span:not(.on) { opacity: 0; transform: translate(-10%, 100%); }
         .hx-rot > span.out { opacity: 0; transform: translate(10%, -100%); }
-        .hx-rot > span:nth-child(3n+2) { color: #9a5a14; } .hx-rot > span:nth-child(3n) { color: #7a3b2e; }
-        html.svh-dark .hx-rot > span:nth-child(3n+2) { color: #f0a04b; } html.svh-dark .hx-rot > span:nth-child(3n) { color: #e88a6a; }
+        .hx-rot > span:nth-child(3n+2) { color: #4f46e5; } .hx-rot > span:nth-child(3n) { color: #1637be; }
+        html.svh-dark .hx-rot > span:nth-child(3n+2) { color: #a5b4fc; } html.svh-dark .hx-rot > span:nth-child(3n) { color: #93c5fd; }
         /* scrubbed rise of media cards (card up 25%, picture up inside its frame) */
         [data-rise] { overflow: hidden; }
         .hx-anim [data-rise], .hx-anim [data-rise-inner] { will-change: transform; }
@@ -661,7 +667,7 @@
                     <h1 id="hero-title" class="hx-display mt-5" style="font-size: clamp(3.2rem, 12vw, 10rem);">Svashasan OS</h1>
                     <p class="mt-5 text-xl md:text-[1.75rem] leading-tight" style="letter-spacing: -0.02em; color: rgba(255,255,255,.9);">The Future of Electric Vehicle Operating Systems</p>
                     <div class="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
-                        <a href="https://svashasan.com/request-demo" class="hx-btn hx-btn-white">Request Demo</a>
+                        <a href="https://svashasan.com/request-demo" class="hx-btn hx-btn-blue">Request Demo</a>
                         <a href="https://svashasan.com/learn-more.html" class="hx-btn hx-btn-ghost">Learn More</a>
                     </div>
                 </div>
@@ -680,7 +686,7 @@
                     <h2 class="hx-story-word" data-anim="words-down">Drivers</h2>
                     <p class="hx-story-accent mt-3" data-anim="words-x">Support and engagement</p>
                     <p class="hx-story-sub mt-6 max-w-xl" data-anim="lines">One Svashasan Account, and help when you need it.</p>
-                    <p class="mt-8"><a href="#drivers" class="hx-btn hx-btn-white hx-pop">For drivers</a></p>
+                    <p class="mt-8"><a href="#drivers" class="hx-btn hx-btn-blue hx-pop">For drivers</a></p>
                 </div>
             </div>
 
@@ -689,7 +695,7 @@
                     <h2 class="hx-story-word" data-anim="words-down">OEMs</h2>
                     <p class="hx-story-accent mt-3" data-anim="words-x">Adopt our infotainment</p>
                     <p class="hx-story-sub mt-6 max-w-xl" data-anim="lines">The Svashasan OS in-vehicle experience, licensed for your vehicles.</p>
-                    <p class="mt-8"><a href="#oems" class="hx-btn hx-btn-white hx-pop">For OEMs</a></p>
+                    <p class="mt-8"><a href="#oems" class="hx-btn hx-btn-blue hx-pop">For OEMs</a></p>
                 </div>
             </div>
 
@@ -718,7 +724,7 @@
                         <div class="hx-rule grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-2 py-5"><dt class="hx-mono" style="color: #fff;">Support</dt><dd class="hx-body">Help when you need it, from the <a href="https://svashasan.com/support" class="hx-link">Help Centre</a> or by email.</dd></div>
                     </dl>
                     <div class="mt-8 flex flex-col sm:flex-row gap-3">
-                        <a href="https://svashasan.com/signup" class="hx-btn hx-btn-white">Create your account</a>
+                        <a href="https://svashasan.com/signup" class="hx-btn hx-btn-blue">Create your account</a>
                         <a href="https://svashasan.com/support" class="hx-btn hx-btn-ghost">Get support</a>
                     </div>
                 </div>
@@ -739,7 +745,7 @@
                         <div class="hx-rule py-5"><p class="font-medium">Developer Friendly</p><p class="hx-body mt-1 text-sm">Open APIs for third-party app development and customization.</p></div>
                     </div>
                     <div class="mt-8 flex flex-col sm:flex-row gap-3">
-                        <a href="https://svashasan.com/request-demo" class="hx-btn hx-btn-white">Request Demo</a>
+                        <a href="https://svashasan.com/request-demo" class="hx-btn hx-btn-blue">Request Demo</a>
                         <a href="https://svashasan.com/solutions" class="hx-btn hx-btn-ghost">Explore solutions</a>
                     </div>
                     <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 hx-mono"><a href="#faq-licensing" data-open-faq class="hx-link">Licensing model <span aria-hidden="true">&rarr;</span></a><a href="#faq-safety" data-open-faq class="hx-link">Safety &amp; compliance <span aria-hidden="true">&rarr;</span></a></p>
@@ -773,7 +779,7 @@
                         <span class="hx-sr">Automotive research in simulation, supervised learning, sensor fusion, safety and V2V connectivity</span>
                         <span aria-hidden="true">Automotive research in<br><span class="hx-rot" id="rot"><span class="on">simulation</span><span>supervised learning</span><span>sensor fusion</span><span>safety</span><span>V2V connectivity</span></span></span>
                     </h2>
-                    <p class="mt-10"><a href="https://research.svashasan.com" class="hx-btn hx-btn-white" style="box-shadow: 0 1px 2px rgba(0,0,0,.06);">Explore our research</a></p>
+                    <p class="mt-10"><a href="https://research.svashasan.com" class="hx-btn hx-btn-blue">Explore our research</a></p>
                 </div>
             </div>
         </div>
@@ -1011,7 +1017,7 @@
     <section id="contact" class="hx-band hx-main py-24 md:py-32">
         <div class="hx-wrap grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-16 items-end">
             <div class="hx-reveal">
-                <p class="hx-mono" style="color: rgba(255,255,255,.75);">Contact</p>
+                <p class="hx-mono" style="color: rgba(255,255,255,.85);">Contact</p>
                 <h2 data-split class="hx-display mt-5" style="font-size: clamp(3rem, 8vw, 6.5rem);">Contact Us</h2>
             </div>
             <div class="hx-reveal">
