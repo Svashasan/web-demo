@@ -580,7 +580,7 @@
     </style>
     <style id="home-v4-header">
         /* v4 header, modelled on the reference: the header buttons share one highlight that glides from button to button,
-           and Solutions / Features / API / About Us open a full-width panel under the header while hovered. */
+           and each of the seven header links opens a full-width panel under the header while hovered. */
         :root { --hx-ease-panel: cubic-bezier(.5, 0, 0, .75); }
         header .hx-nav { gap: 0; }
         header .hx-nav-item { display: inline-flex; align-items: center; height: 34px; padding: 0 8px; border-radius: 4px;
@@ -613,10 +613,11 @@
         .hx-mm.open { opacity: 1; visibility: visible; transform: none;
                       transition: opacity .5s var(--hx-ease-panel), transform .5s var(--hx-ease-panel), visibility 0s 0s; }
         .hx-mm-body { display: grid; width: calc(100% - 4rem); max-width: 1320px; margin: 0 auto; padding: 32px 0 40px;
-                      transform: translateY(72px); transition: transform .5s var(--hx-ease-panel); }
+                      height: var(--mm-h, auto); overflow: hidden;   /* the panel takes the height of the menu shown */
+                      transform: translateY(72px); transition: transform .5s var(--hx-ease-panel), height .5s var(--hx-ease-panel); }
         .hx-mm.open .hx-mm-body { transform: none; }
         /* menus share one cell and cross-fade when the hovered button changes */
-        .hx-mm-menu { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 16px;
+        .hx-mm-menu { grid-area: 1 / 1; align-self: start; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 16px;
                       opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s .2s; }
         .hx-mm-menu.active { opacity: 1; visibility: visible; transition: opacity .3s ease .2s, visibility 0s 0s; }
         /* product cards + secondary links */
@@ -625,12 +626,13 @@
         .hx-mm-card img { display: block; width: 100%; max-width: 220px; aspect-ratio: 16 / 9; object-fit: cover; margin: 0 auto; border-radius: 6px; background: var(--hx-grey); }
         .hx-mm-card h3 { margin-top: 12px; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; }
         .hx-mm-card h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+        .hx-mm-cap { color: var(--hx-muted); font-size: 13px; margin-top: 2px; }
         .hx-mm-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 16px; padding-top: 6px; font-size: 14px; }
         .hx-mm-links a { color: var(--hx-muted); text-decoration: underline 1px; text-underline-offset: 3px; }
         .hx-mm-links a:hover { color: var(--hx-ink); text-decoration-thickness: 2px; }
         .hx-mm-divider { grid-column: 9 / 10; justify-self: center; width: 1px; background: var(--hx-line); }
         .hx-mm-side { grid-column: 10 / 13; }
-        @media (min-width: 1440px) { .hx-mm-cards { grid-column: 2 / 9; } .hx-mm-side { grid-column: 10 / 12; } }
+        @media (min-width: 1440px) { .hx-mm-cards { grid-column: 2 / 9; } }
         /* link groups */
         .hx-mm-groups { grid-column: 3 / 11; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
         .hx-mm-title { color: var(--hx-muted); font-size: 14px; font-weight: 400; padding: 0 12px 12px; }
@@ -669,11 +671,11 @@
                 <ul class="hx-nav flex flex-nowrap items-center text-gray-600 font-medium text-sm lg:text-base whitespace-nowrap">
                     <li><a href="#about" class="hx-nav-item" data-menu="about" aria-controls="hx-mm" aria-expanded="false">About Us</a></li>
                     <li><a href="#features" class="hx-nav-item" data-menu="features" aria-controls="hx-mm" aria-expanded="false">Features</a></li>
-                    <li><a href="https://research.svashasan.com" class="hx-nav-item">Research</a></li>
+                    <li><a href="https://research.svashasan.com" class="hx-nav-item" data-menu="research" aria-controls="hx-mm" aria-expanded="false">Research</a></li>
                     <li><a href="https://svashasan.com/solutions" class="hx-nav-item" data-menu="solutions" aria-controls="hx-mm" aria-expanded="false">Solutions</a></li>
-                    <li><a href="https://svashasan.com/blog" class="hx-nav-item">Blog</a></li>
+                    <li><a href="https://svashasan.com/blog" class="hx-nav-item" data-menu="blog" aria-controls="hx-mm" aria-expanded="false">Blog</a></li>
                     <li><a href="https://svashasan.com/developer-platform" class="hx-nav-item" data-menu="api" aria-controls="hx-mm" aria-expanded="false">API</a></li>
-                    <li><a href="https://svashasan.com/model-performance" class="hx-nav-item">Models</a></li>
+                    <li><a href="https://svashasan.com/model-performance" class="hx-nav-item" data-menu="models" aria-controls="hx-mm" aria-expanded="false">Models</a></li>
                 </ul>
             </nav>
             <div class="flex items-center gap-x-0 flex-shrink-0 header-right-group -mr-2">
@@ -715,9 +717,104 @@
             </div>
         </div>
     </header>
-    <!-- v4: panels that open under the header while Solutions, Features, API or About Us is hovered -->
+    <!-- v4: a panel opens under the header while any of the seven header links is hovered -->
     <nav id="hx-mm" class="hx-mm" aria-label="Site menu">
         <div class="hx-mm-body">
+            <div class="hx-mm-menu" data-menu="about">
+                <div class="hx-mm-groups">
+                    <div>
+                        <p class="hx-mm-title">Company</p>
+                        <ul class="hx-mm-list">
+                            <li><a href="#about">About Svashasan Labs</a></li>
+                            <li><a href="https://svashasan.com/ceo">Founder</a></li>
+                            <li><a href="https://svashasan.com/partners">Partners</a></li>
+                            <li><a href="https://svashasan.com/careers">Careers</a></li>
+                            <li><a href="https://svashasan.com/media-kit">Media Kit</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="hx-mm-title">News</p>
+                        <ul class="hx-mm-list">
+                            <li><a href="https://svashasan.com/blog">Newsroom</a></li>
+                            <li><a href="#achievements">Achievements</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="hx-mm-title">Support</p>
+                        <ul class="hx-mm-list">
+                            <li><a href="https://svashasan.com/support">Help Centre</a></li>
+                            <li><a href="https://svashasan.com/request-demo">Request a Demo</a></li>
+                            <li><a href="https://svashasan.com/my-account">My Account</a></li>
+                            <li><a href="https://svashasan.com/privacy-and-data-requests">Privacy &amp; Data Requests</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="hx-mm-menu" data-menu="features">
+                <div class="hx-mm-groups">
+                    <div>
+                        <p class="hx-mm-title">Features</p>
+                        <ul class="hx-mm-list">
+                            <li><a href="https://svashasan.com/autopilot-and-supervised-learning">Autopilot</a></li>
+                            <li><a href="https://svashasan.com/navigation-and-maps">Navigation &amp; Maps</a></li>
+                            <li><a href="https://svashasan.com/smart-energy-management">Smart Energy</a></li>
+                            <li><a href="https://svashasan.com/security-features">Security</a></li>
+                            <li><a href="https://svashasan.com/dashcam-and-sentry-mode">Dashcam &amp; Sentry Mode</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="hx-mm-title">Svashasan OS</p>
+                        <ul class="hx-mm-list">
+                            <li><a href="https://svashasan.com/learn-more">Learn more</a></li>
+                            <li><a href="https://svashasan.com/fsd">Svashasan Pilot</a></li>
+                            <li><a href="https://svashasan.com/supervised-learning">Supervised Learning</a></li>
+                            <li><a href="#features">Key features</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="hx-mm-title">See it working</p>
+                        <ul class="hx-mm-list">
+                            <li><a href="https://svashasan.com/try-demo">Try the Demo</a></li>
+                            <li><a href="https://svashasan.com/view-demo">View Telemetry</a></li>
+                            <li><a href="https://svashasan.com/request-demo">Request a Demo</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="hx-mm-menu" data-menu="research">
+                <ul class="hx-mm-cards">
+                    <li class="hx-mm-card">
+                        <a href="https://research.svashasan.com/#domain-perception" tabindex="-1" aria-hidden="true"><img src="../redesign-assets/mega-menu/research-perception.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
+                        <h3>Perception</h3>
+                        <p class="hx-mm-links"><a href="https://research.svashasan.com/#domain-perception" aria-label="Explore: Perception">Explore</a><a href="https://svashasan.com/model-performance#perception" aria-label="Reliability: Perception">Reliability</a></p>
+                    </li>
+                    <li class="hx-mm-card">
+                        <a href="https://research.svashasan.com/#domain-prediction" tabindex="-1" aria-hidden="true"><img src="../redesign-assets/mega-menu/research-prediction.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
+                        <h3>Prediction &amp; Forecasting</h3>
+                        <p class="hx-mm-links"><a href="https://research.svashasan.com/#domain-prediction" aria-label="Explore: Prediction &amp; Forecasting">Explore</a><a href="https://svashasan.com/model-performance#prediction" aria-label="Accuracy: Prediction &amp; Forecasting">Accuracy</a></p>
+                    </li>
+                    <li class="hx-mm-card">
+                        <a href="https://research.svashasan.com/#domain-planning" tabindex="-1" aria-hidden="true"><img src="../redesign-assets/mega-menu/research-planning.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
+                        <h3>Planning &amp; Control</h3>
+                        <p class="hx-mm-links"><a href="https://research.svashasan.com/#domain-planning" aria-label="Explore: Planning &amp; Control">Explore</a><a href="https://svashasan.com/autopilot-and-supervised-learning" aria-label="Autopilot: Planning &amp; Control">Autopilot</a></p>
+                    </li>
+                    <li class="hx-mm-card">
+                        <a href="https://research.svashasan.com/#safety-foundation" tabindex="-1" aria-hidden="true"><img src="../redesign-assets/mega-menu/research-safety.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
+                        <h3>Safety &amp; Validation</h3>
+                        <p class="hx-mm-links"><a href="https://research.svashasan.com/#safety-foundation" aria-label="Explore: Safety &amp; Validation">Explore</a><a href="https://svashasan.com/view-capabilities" aria-label="Safety features: Safety &amp; Validation">Safety features</a></p>
+                    </li>
+                </ul>
+                <span class="hx-mm-divider" aria-hidden="true"></span>
+                <div class="hx-mm-side">
+                    <ul class="hx-mm-list">
+                        <li><a href="https://research.svashasan.com/">Research home</a></li>
+                        <li><a href="https://research.svashasan.com/#featured-roles">Featured research roles</a></li>
+                        <li><a href="https://svashasan.com/model-performance">Model Performance</a></li>
+                        <li><a href="https://svashasan.com/supervised-learning">Supervised Learning</a></li>
+                        <li><a href="#about">Research on this page</a></li>
+                    </ul>
+                </div>
+            </div>
             <div class="hx-mm-menu" data-menu="solutions">
                 <ul class="hx-mm-cards">
                     <li class="hx-mm-card">
@@ -753,35 +850,43 @@
                     </ul>
                 </div>
             </div>
-            <div class="hx-mm-menu" data-menu="features">
-                <div class="hx-mm-groups">
-                    <div>
-                        <p class="hx-mm-title">Features</p>
-                        <ul class="hx-mm-list">
-                            <li><a href="https://svashasan.com/autopilot-and-supervised-learning">Autopilot</a></li>
-                            <li><a href="https://svashasan.com/navigation-and-maps">Navigation &amp; Maps</a></li>
-                            <li><a href="https://svashasan.com/smart-energy-management">Smart Energy</a></li>
-                            <li><a href="https://svashasan.com/security-features">Security</a></li>
-                            <li><a href="https://svashasan.com/dashcam-and-sentry-mode">Dashcam &amp; Sentry Mode</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <p class="hx-mm-title">Svashasan OS</p>
-                        <ul class="hx-mm-list">
-                            <li><a href="https://svashasan.com/learn-more">Learn more</a></li>
-                            <li><a href="https://svashasan.com/fsd">Svashasan Pilot</a></li>
-                            <li><a href="https://svashasan.com/supervised-learning">Supervised Learning</a></li>
-                            <li><a href="#features">Key features</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <p class="hx-mm-title">See it working</p>
-                        <ul class="hx-mm-list">
-                            <li><a href="https://svashasan.com/try-demo">Try the Demo</a></li>
-                            <li><a href="https://svashasan.com/view-demo">View Telemetry</a></li>
-                            <li><a href="https://svashasan.com/request-demo">Request a Demo</a></li>
-                        </ul>
-                    </div>
+            <div class="hx-mm-menu" data-menu="blog">
+                <ul class="hx-mm-cards">
+                    <li class="hx-mm-card">
+                        <a href="https://svashasan.com/blog/introducing-svashasan-os-v0-2" tabindex="-1" aria-hidden="true"><img src="../redesign-assets/mega-menu/blog-os-v0-2.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
+                        <h3>Introducing Svashasan OS v0.2</h3>
+                        <p class="hx-mm-cap">December 11, 2026</p>
+                        <p class="hx-mm-links"><a href="https://svashasan.com/blog/introducing-svashasan-os-v0-2" aria-label="Read: Introducing Svashasan OS v0.2">Read</a></p>
+                    </li>
+                    <li class="hx-mm-card">
+                        <a href="https://svashasan.com/blog/introducing-the-svashasan-developer-hub" tabindex="-1" aria-hidden="true"><img src="../redesign-assets/mega-menu/blog-developer-hub.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
+                        <h3>Introducing the Svashasan Developer Hub</h3>
+                        <p class="hx-mm-cap">December 6, 2026</p>
+                        <p class="hx-mm-links"><a href="https://svashasan.com/blog/introducing-the-svashasan-developer-hub" aria-label="Read: Introducing the Svashasan Developer Hub">Read</a></p>
+                    </li>
+                    <li class="hx-mm-card">
+                        <a href="https://svashasan.com/blog/introducing-svashasan-os-v0-1" tabindex="-1" aria-hidden="true"><img src="../redesign-assets/mega-menu/blog-os-v0-1.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
+                        <h3>Introducing Svashasan OS v0.1</h3>
+                        <p class="hx-mm-cap">November 30, 2026</p>
+                        <p class="hx-mm-links"><a href="https://svashasan.com/blog/introducing-svashasan-os-v0-1" aria-label="Read: Introducing Svashasan OS v0.1">Read</a></p>
+                    </li>
+                    <li class="hx-mm-card">
+                        <a href="https://svashasan.com/blog/svashasan-labs-one-year-safe-reliable-intelligence-for-connected-mobility" tabindex="-1" aria-hidden="true"><img src="../redesign-assets/mega-menu/blog-one-year.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
+                        <h3>One year of Svashasan Labs</h3>
+                        <p class="hx-mm-cap">November 11, 2026</p>
+                        <p class="hx-mm-links"><a href="https://svashasan.com/blog/svashasan-labs-one-year-safe-reliable-intelligence-for-connected-mobility" aria-label="Read: One year of Svashasan Labs">Read</a></p>
+                    </li>
+                </ul>
+                <span class="hx-mm-divider" aria-hidden="true"></span>
+                <div class="hx-mm-side">
+                    <ul class="hx-mm-list">
+                        <li><a href="https://svashasan.com/blog">All posts</a></li>
+                        <li><a href="https://svashasan.com/blog/svashasan-fsd">Introducing Svashasan FSD v0.1</a></li>
+                        <li><a href="https://svashasan.com/blog/svashasan-labs-unveils-param-1-supercomputing-cluster-for-end-to-end-training">Param-1 supercomputing cluster</a></li>
+                        <li><a href="https://svashasan.com/blog/svashasan-sim-40-achieving-photorealism-in-edge-case-testing">Svashasan Sim 4.0</a></li>
+                        <li><a href="https://svashasan.com/blog/svashasan-os-next-gen-ai-core">Next-generation AI core</a></li>
+                        <li><a href="https://svashasan.com/media-kit">Media Kit</a></li>
+                    </ul>
                 </div>
             </div>
             <div class="hx-mm-menu" data-menu="api">
@@ -811,32 +916,31 @@
                     </div>
                 </div>
             </div>
-            <div class="hx-mm-menu" data-menu="about">
+            <div class="hx-mm-menu" data-menu="models">
                 <div class="hx-mm-groups">
                     <div>
-                        <p class="hx-mm-title">Company</p>
+                        <p class="hx-mm-title">Model performance</p>
                         <ul class="hx-mm-list">
-                            <li><a href="#about">About Svashasan Labs</a></li>
-                            <li><a href="https://svashasan.com/ceo">Founder</a></li>
-                            <li><a href="https://svashasan.com/partners">Partners</a></li>
-                            <li><a href="https://svashasan.com/careers">Careers</a></li>
-                            <li><a href="https://svashasan.com/media-kit">Media Kit</a></li>
+                            <li><a href="https://svashasan.com/model-performance#perception">Perception reliability</a></li>
+                            <li><a href="https://svashasan.com/model-performance#prediction">Trajectory forecast accuracy</a></li>
+                            <li><a href="https://svashasan.com/model-performance#campus-targets">Deployment targets</a></li>
+                            <li><a href="https://svashasan.com/problem-metrics">Problem metric</a></li>
                         </ul>
                     </div>
                     <div>
-                        <p class="hx-mm-title">News</p>
+                        <p class="hx-mm-title">Svashasan Pilot</p>
                         <ul class="hx-mm-list">
-                            <li><a href="https://svashasan.com/blog">Newsroom</a></li>
-                            <li><a href="#achievements">Achievements</a></li>
+                            <li><a href="https://svashasan.com/view-capabilities">Capabilities &amp; Metrics</a></li>
+                            <li><a href="https://svashasan.com/view-demo">View Telemetry</a></li>
+                            <li><a href="https://svashasan.com/try-demo">Try the Demo</a></li>
                         </ul>
                     </div>
                     <div>
-                        <p class="hx-mm-title">Support</p>
+                        <p class="hx-mm-title">Benchmark and explore</p>
                         <ul class="hx-mm-list">
-                            <li><a href="https://svashasan.com/support">Help Centre</a></li>
-                            <li><a href="https://svashasan.com/request-demo">Request a Demo</a></li>
-                            <li><a href="https://svashasan.com/my-account">My Account</a></li>
-                            <li><a href="https://svashasan.com/privacy-and-data-requests">Privacy &amp; Data Requests</a></li>
+                            <li><a href="https://console.svashasan.com/adas-benchmark">ADAS Benchmark</a></li>
+                            <li><a href="https://console.svashasan.com/adas-viewer">ADAS Scenario Viewer</a></li>
+                            <li><a href="https://console.svashasan.com/compatibility">SDV Compatibility Matrix</a></li>
                         </ul>
                     </div>
                 </div>
@@ -1563,9 +1667,9 @@
     /* v4 header, modelled on the reference.
        1. One highlight glides between the header buttons: it fades in on the first button hovered, slides and resizes to the next
           (.5s cubic-bezier(.75,0,0,1)) and fades out when the pointer leaves the header.
-       2. Hovering Solutions, Features, API or About Us opens a full-width panel under the header; another of those buttons
-          cross-fades the panel to its menu; a plain link (Research, Blog, Models), the icons or the logo close it, and so does
-          leaving the header and the panel, Escape, a click on the dimmed page, or scrolling.
+       2. Hovering any of the seven header links opens a full-width panel under the header; another link cross-fades the panel
+          to its menu; the icons or the logo close it, and so does leaving the header and the panel, Escape, a click on the
+          dimmed page, or scrolling.
        Panels need a wide screen and a mouse; keyboard: ArrowDown on a menu button opens its panel and moves into it. */
     (() => {
       const hdr = document.querySelector('header');
@@ -1577,6 +1681,16 @@
       const panel = document.getElementById('hx-mm');
       const scrim = document.querySelector('.hx-mm-scrim');
       const menus = panel ? [...panel.querySelectorAll('.hx-mm-menu')] : [];
+      const body = panel ? panel.querySelector('.hx-mm-body') : null;
+      /* the panel takes the height of the menu shown: set at once when opening, eased when switching menus */
+      const fitHeight = (id, ease) => {
+        const m = menus.find(x => x.dataset.menu === id);
+        if (!m || !body) return;
+        const cs = getComputedStyle(body);
+        const h = m.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+        if (!ease) { body.style.transition = 'none'; body.style.setProperty('--mm-h', h + 'px'); void body.offsetHeight; body.style.transition = ''; }
+        else body.style.setProperty('--mm-h', h + 'px');
+      };
       const triggers = [...hdr.querySelectorAll('.hx-nav-item[data-menu]')];
 
       /* ---- gliding highlight ---- */
@@ -1609,6 +1723,7 @@
         panel.style.setProperty('--hx-mm-top', hdr.offsetHeight + 'px');
         menus.forEach(m => m.classList.toggle('active', m.dataset.menu === id));
         triggers.forEach(t => t.setAttribute('aria-expanded', String(t.dataset.menu === id)));
+        fitHeight(id, active !== null && !still.matches);
         if (!active) { openedAt = window.scrollY; }
         panel.classList.add('open'); scrim.classList.add('open'); hdr.classList.add('hx-mm-on');
         active = id;
@@ -1669,7 +1784,7 @@
       const remeasure = () => {
         if (!wide.matches) closeMenu();
         if (cur) place(cur, false);
-        if (active) panel.style.setProperty('--hx-mm-top', hdr.offsetHeight + 'px');
+        if (active) { panel.style.setProperty('--hx-mm-top', hdr.offsetHeight + 'px'); fitHeight(active, false); }
       };
       window.addEventListener('resize', remeasure);
       if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', remeasure);
