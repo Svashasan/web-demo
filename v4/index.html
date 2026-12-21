@@ -408,13 +408,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style id="home-v3">
-        /* Homepage v3. Palette from the Svashasan lotus: orange #f08d2f, red-orange #e44f31, crimson #c32a49, deep red #ad2028,
-           magenta #bd3367, plum #6d387c. Shades are darkened (light mode) or lightened (dark mode) only where text needs the contrast. */
-        :root { --hx-ink: #1b1420; --hx-body: #574d5b; --hx-muted: #6a5f6d; --hx-page: #ffffff; --hx-grey: #f5eff1; --hx-card: #ffffff;
-                --hx-line: #ebe3e7; --hx-accent: #c32a49; --hx-band: linear-gradient(120deg, #c8372b 0%, #a82c5c 55%, #6d387c 100%); --hx-dim: #b3a6b0;
+        /* Homepage v3. Palette from svashasan.com: Tailwind gray scale and svashasanBlue #2563eb (hover blue-700);
+           dark values from /dark-mode.css (page #0F1115, text #F3F4F6 / #B6BCC6, blue #60A5FA). */
+        :root { --hx-ink: #111827; --hx-body: #4b5563; --hx-muted: #6b7280; --hx-page: #ffffff; --hx-grey: #f3f4f6; --hx-card: #ffffff;
+                --hx-line: #e5e7eb; --hx-accent: #2563eb; --hx-band: #1d4ed8; --hx-dim: #9ca3af;
                 --hx-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; --hx-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; }
-        html.svh-dark { --hx-ink: #f6eff3; --hx-body: #c6bac4; --hx-muted: #a497a7; --hx-page: #120d14; --hx-grey: #1a141b; --hx-card: #221b23;
-                        --hx-line: #2e2431; --hx-accent: #f2994a; --hx-band: linear-gradient(120deg, #a52e28 0%, #8a2550 55%, #55306a 100%); --hx-dim: #4d4150; }
+        html.svh-dark { --hx-ink: #f3f4f6; --hx-body: #b6bcc6; --hx-muted: #9aa1ad; --hx-page: #0f1115; --hx-grey: #15181d; --hx-card: #1b1e25;
+                        --hx-line: #2a2f38; --hx-accent: #60a5fa; --hx-band: #1e40af; --hx-dim: #4b5260; }
         body.hx { background: var(--hx-page); color: var(--hx-ink); }
         /* index.html sets overflow-x: hidden on html AND body, which makes body a scroll container and stops position: sticky.
            html alone still clips the viewport horizontally. */
@@ -435,20 +435,20 @@
         .hx-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; height: 44px; padding: 0 1.25rem; border-radius: 8px;
                   font-weight: 500; font-size: .95rem; white-space: nowrap; transition: background-color .2s, color .2s, border-color .2s; }
         .hx-btn-ink { background: var(--hx-ink); color: var(--hx-page); }
-        .hx-btn-ink:hover { background: #2a2230; }
-        html.svh-dark .hx-btn-ink:hover { background: #ddd3da; }
+        .hx-btn-ink:hover { background: #1f2937; }
+        html.svh-dark .hx-btn-ink:hover { background: #d1d5db; }
         .hx-btn-line { border: 1px solid var(--hx-line); color: var(--hx-ink); background: transparent; }
         .hx-btn-line:hover { border-color: var(--hx-ink); }
-        .hx-btn-white { background: #fff; color: #1b1420; }
-        .hx-btn-white:hover { background: #f5eff1; }
-        .hx-btn-brand { background: #c32a49; color: #fff; }
-        .hx-btn-brand:hover { background: #ad2028; }
+        .hx-btn-white { background: #fff; color: #111827; }
+        .hx-btn-white:hover { background: #f3f4f6; }
+        .hx-btn-blue { background: #2563eb; color: #fff; }
+        .hx-btn-blue:hover { background: #1d4ed8; }
         .hx-btn-ghost { border: 1px solid rgba(255,255,255,.32); color: #fff; }
         .hx-btn-ghost:hover { border-color: #fff; }
         .hx-link { color: var(--hx-accent); font-weight: 500; }
         .hx-link:hover { text-decoration: underline; text-underline-offset: 3px; }
         /* hero media */
-        .hx-media { position: relative; border-radius: 24px; overflow: hidden; background: #1b1420; }
+        .hx-media { position: relative; border-radius: 24px; overflow: hidden; background: #111827; }
         .hx-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
         .hx-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.45)); pointer-events: none; }
         .hx-media-h { height: clamp(320px, 58vh, 520px); }
@@ -461,17 +461,18 @@
         .hx-words .hx-w { color: var(--hx-dim); transition: color .25s ease; }
         .hx-words .hx-w.on { color: var(--hx-ink); }
         /* black pillars */
-        .hx-black { background: #140e16; color: #fff; }
-        html.svh-dark .hx-black { background: #0c080d; }
-        .hx-black .hx-body, .hx-black .hx-lead { color: #c6bac4; }
-        .hx-black .hx-label { color: #a497a7; }
-        .hx-black .hx-rule { border-color: #2e2431; }
-        .hx-black .hx-link { color: #f2994a; }
+        .hx-black { background: #0f1115; color: #fff; }
+        html.svh-dark .hx-black { background: #0a0b0e; }
+        .hx-black .hx-body, .hx-black .hx-lead { color: #b6bcc6; }
+        .hx-black .hx-label { color: #9aa1ad; }
+        .hx-black .hx-rule { border-color: #2a2f38; }
+        .hx-black .hx-link { color: #60a5fa; }
         .hx-rule { border-top: 1px solid var(--hx-line); }
         .hx-shot { background: #fff; border-radius: 16px; overflow: hidden; }
-        .hx-shot-dark { background: #1a141b; border: 1px solid #2e2431; border-radius: 16px; overflow: hidden; }
+        .hx-shot-dark { background: #15181d; border: 1px solid #2a2f38; border-radius: 16px; overflow: hidden; }
         /* grey section, rotating word, carousel */
         .hx-grey { background: var(--hx-grey); }
+        html:not(.svh-dark) .hx-grey { --hx-muted: #4b5563; }  /* gray-500 is 4.39:1 on gray-100; gray-600 passes */
         .hx-rot { position: relative; display: inline-grid; color: var(--hx-accent); }
         .hx-rot > span { grid-area: 1 / 1; transition: opacity .45s ease, transform .45s ease; white-space: nowrap; }
         .hx-rot > span:not(.on) { opacity: 0; transform: translateY(.35em); }
@@ -482,19 +483,19 @@
         .hx-track::-webkit-scrollbar { display: none; }
         .hx-track > * { scroll-snap-align: start; }
         .hx-card { background: var(--hx-card); border-radius: 16px; overflow: hidden; }
-        .hx-arrow { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; border: 1px solid #d9ced5; color: var(--hx-ink); background: transparent; }
-        html.svh-dark .hx-arrow { border-color: #3d3140; }
+        .hx-arrow { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; border: 1px solid #d1d5db; color: var(--hx-ink); background: transparent; }
+        html.svh-dark .hx-arrow { border-color: #363c47; }
         .hx-arrow:hover:not(:disabled) { border-color: var(--hx-ink); }
         .hx-arrow:disabled { opacity: .35; cursor: default; }
         .hx-logo-box { display: inline-flex; align-items: center; height: 44px; }
         .hx-logo { height: 36px; width: auto; max-width: 130px; object-fit: contain; }
-        html.svh-dark .hx-logo-box { background: #f5eff1; border-radius: 8px; padding: 4px 10px; }
+        html.svh-dark .hx-logo-box { background: #f3f4f6; border-radius: 8px; padding: 4px 10px; }
         /* FAQ */
         .hx-faq summary { list-style: none; cursor: pointer; }
         .hx-faq summary::-webkit-details-marker { display: none; }
         .hx-faq .hx-plus { transition: transform .25s ease; flex: none; margin-top: .2rem; }
         .hx-faq[open] .hx-plus { transform: rotate(45deg); }
-        /* lotus band: red-orange to magenta to plum */
+        /* blue band */
         .hx-band { background: var(--hx-band); color: #fff; }
         .hx-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
         .hx-js .hx-reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
@@ -504,18 +505,17 @@
 
         /* ---------- Scroll choreography ---------- */
         /* Story. Without .hx-anim (reduced motion or no JavaScript) the scenes simply stack over the video. */
-        .hx-story { position: relative; background: #140e16; color: #fff; }
+        .hx-story { position: relative; background: #0f1115; color: #fff; }
         .hx-stage { position: relative; overflow: hidden; }
         .hx-stage-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-        .hx-shade { position: absolute; inset: 0; background: #0d090f; opacity: .6; }
+        .hx-shade { position: absolute; inset: 0; background: #0b0d12; opacity: .6; }
         .hx-scene { position: relative; z-index: 2; padding: 9rem 0 4rem; }
         .hx-scene-0 { padding-top: 11rem; }
         .hx-story-big { font-size: clamp(1.6rem, 3.6vw, 3.2rem); line-height: 1.16; letter-spacing: -0.03em; font-weight: 400; padding: 0 1.25rem; }
         .hx-story-sub { font-size: clamp(1.02rem, 1.5vw, 1.3rem); line-height: 1.5; color: rgba(255,255,255,.78); padding: 0 1.25rem; }
         .hx-scene .hx-wrap .hx-story-sub { padding: 0; }
         .hx-story-word { font-size: clamp(3.2rem, 9vw, 8rem); font-weight: 400; letter-spacing: -0.045em; line-height: .95; color: rgba(255,255,255,.55); }
-        .hx-story-accent { font-size: clamp(2rem, 5vw, 4.25rem); font-weight: 400; letter-spacing: -0.035em; line-height: 1.04; color: #f6a04d; }
-        [data-scene="3"] .hx-story-accent { color: #ef7a9e; }
+        .hx-story-accent { font-size: clamp(2rem, 5vw, 4.25rem); font-weight: 400; letter-spacing: -0.035em; line-height: 1.04; color: #93c5fd; }
         .hx-explore { display: none; }
         .hx-vbtn { left: 16px; right: auto; }
         .hx-anim .hx-story { height: 300vh; height: 300svh; }
@@ -528,7 +528,7 @@
         .hx-anim .hx-explore { position: absolute; z-index: 3; left: 50%; bottom: 22px; transform: translateX(-50%); display: none; align-items: center; gap: 10px; color: rgba(255,255,255,.8); }
         @media (min-width: 768px) { .hx-anim .hx-explore { display: flex; } }
         .hx-explore-box { width: 14px; height: 14px; border: 1px solid rgba(255,255,255,.7); border-radius: 3px; overflow: hidden; display: block; }
-        .hx-explore-box > span { display: block; width: 100%; height: 100%; background: #fff; transform-origin: bottom; transform: scaleY(0); background: linear-gradient(to top, #c13365, #e44f31 55%, #f08d2f); }
+        .hx-explore-box > span { display: block; width: 100%; height: 100%; background: #fff; transform-origin: bottom; transform: scaleY(0); }
         /* split text (words / lines), driven by the story or by entering the screen */
         .hx-w { display: inline-block; will-change: transform, opacity; }
         .hx-line { display: block; overflow: clip; padding: .12em 0; margin: -.12em 0; }
@@ -548,8 +548,8 @@
         .hx-anim .hx-orbit-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; justify-content: center; padding: 72px 0 0; }
         .hx-anim .hx-tiles { display: block; position: absolute; left: 50%; top: calc(50% + 36px); width: 0; height: 0; }
         .hx-tile { position: absolute; left: 0; top: 0; width: var(--tile, 132px); aspect-ratio: 4 / 3; margin: calc(var(--tile, 132px) * -.375) 0 0 calc(var(--tile, 132px) * -.5);
-                   border-radius: 10px; overflow: hidden; background: #ece3e7; box-shadow: 0 10px 30px rgba(27,20,32,.12); will-change: transform, opacity; }
-        html.svh-dark .hx-tile { background: #221b23; }
+                   border-radius: 10px; overflow: hidden; background: #e5e7eb; box-shadow: 0 10px 30px rgba(17,24,39,.12); will-change: transform, opacity; }
+        html.svh-dark .hx-tile { background: #1b1e25; }
         .hx-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
         @media (max-width: 767px) { .hx-tile { --tile: 86px; border-radius: 8px; } }
         .hx-orbit-copy { position: relative; z-index: 200; }
@@ -558,8 +558,8 @@
         .hx-rot > span { transition: transform .7s cubic-bezier(.16,.84,.24,1), opacity .5s ease; }
         .hx-rot > span:not(.on) { opacity: 0; transform: translate(-10%, 100%); }
         .hx-rot > span.out { opacity: 0; transform: translate(10%, -100%); }
-        .hx-rot > span:nth-child(3n+1) { color: #d0442c; } .hx-rot > span:nth-child(3n+2) { color: #bd3367; } .hx-rot > span:nth-child(3n) { color: #6d387c; }
-        html.svh-dark .hx-rot > span:nth-child(3n+1) { color: #f08d2f; } html.svh-dark .hx-rot > span:nth-child(3n+2) { color: #ee6d96; } html.svh-dark .hx-rot > span:nth-child(3n) { color: #c08ad2; }
+        .hx-rot > span:nth-child(3n+2) { color: #4f46e5; } .hx-rot > span:nth-child(3n) { color: #1637be; }
+        html.svh-dark .hx-rot > span:nth-child(3n+2) { color: #a5b4fc; } html.svh-dark .hx-rot > span:nth-child(3n) { color: #93c5fd; }
         /* scrubbed rise of media cards (card up 25%, picture up inside its frame) */
         [data-rise] { overflow: hidden; }
         .hx-anim [data-rise], .hx-anim [data-rise-inner] { will-change: transform; }
@@ -574,23 +574,22 @@
         .hx-btn .hx-bt { display: inline-block; transition: transform .3s ease; }
         .hx-btn:hover .hx-bt { transform: scale(.94); }
         /* header hides while scrolling down, returns on the way up */
-        /* the shared mobile menu (from index.html) hovers blue; use the lotus accent here */
-        html body.hx .hover\:text-blue-600:hover { color: var(--hx-accent); }
         header.hx-hdr { transition: transform .35s ease; }
         header.hx-hdr.hx-hdr-off { transform: translateY(-100%); }
         @media (prefers-reduced-motion: reduce) { .hx-btn::before, .hx-btn .hx-bt { transition: none; } [data-split] .hx-m > span { transform: none; opacity: 1; transition: none; } }
     </style>
     <style id="home-v4-header">
-        /* v4: the header buttons share one highlight that glides from button to button
-           (hover behaviour modelled on the reference: 4px corners, 5% tint, 16px blur, .5s cubic-bezier(.75,0,0,1)). */
+        /* v4 header, modelled on the reference: the header buttons share one highlight that glides from button to button,
+           and Solutions / Features / API / About Us open a full-width panel under the header while hovered. */
+        :root { --hx-ease-panel: cubic-bezier(.5, 0, 0, .75); }
         header .hx-nav { gap: 0; }
         header .hx-nav-item { display: inline-flex; align-items: center; height: 34px; padding: 0 8px; border-radius: 4px;
                               transition: color .33s ease, background-color .33s ease; }
         @media (min-width: 1024px) { header .hx-nav-item { padding: 0 12px; } }
-        header .hx-nav-item:hover, header .hx-nav-item:focus-visible { color: var(--hx-ink); }
+        header .hx-nav-item:hover, header .hx-nav-item:focus-visible, header .hx-nav-item[aria-expanded="true"] { color: var(--hx-ink); }
         header .header-right-group > a, header .header-right-group > button, header .header-right-group > .lang-switch--header {
             border-radius: 4px; transition: color .33s ease, background-color .33s ease; }
-        /* without the script (or before it runs) each button tints itself */
+        /* without the script each button tints itself */
         @media (hover: hover) {
             header .hx-nav-item:hover, header .header-right-group > :is(a, button, .lang-switch--header):hover { background-color: rgba(0,0,0,.05); }
             html.svh-dark header .hx-nav-item:hover, html.svh-dark header .header-right-group > :is(a, button, .lang-switch--header):hover { background-color: rgba(255,255,255,.135); }
@@ -603,6 +602,58 @@
                    opacity: var(--hl-o, 0); visibility: var(--hl-v, hidden); transition: var(--hl-t, opacity .5s ease, visibility 0s 0s);
                    background-color: rgba(0,0,0,.05); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
         html.svh-dark .hx-glow { background-color: rgba(255,255,255,.135); }
+
+        /* ---------- Panel ---------- */
+        /* Sits under the header (header z 50), above the page and the floating telemetry button (z 30). */
+        .hx-mm { position: fixed; top: 0; left: 0; right: 0; z-index: 45; background: var(--hx-page); color: var(--hx-ink);
+                 font-family: var(--hx-sans); max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain;
+                 padding-top: var(--hx-mm-top, 72px); box-shadow: 0 16px 32px rgba(17,24,39,.08);
+                 opacity: 0; visibility: hidden; transform: translateY(-96px);
+                 transition: opacity .5s var(--hx-ease-panel), transform .5s var(--hx-ease-panel), visibility 0s .5s; }
+        .hx-mm.open { opacity: 1; visibility: visible; transform: none;
+                      transition: opacity .5s var(--hx-ease-panel), transform .5s var(--hx-ease-panel), visibility 0s 0s; }
+        .hx-mm-body { display: grid; width: calc(100% - 4rem); max-width: 1320px; margin: 0 auto; padding: 32px 0 40px;
+                      transform: translateY(72px); transition: transform .5s var(--hx-ease-panel); }
+        .hx-mm.open .hx-mm-body { transform: none; }
+        /* menus share one cell and cross-fade when the hovered button changes */
+        .hx-mm-menu { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 16px;
+                      opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s .2s; }
+        .hx-mm-menu.active { opacity: 1; visibility: visible; transition: opacity .3s ease .2s, visibility 0s 0s; }
+        /* product cards + secondary links */
+        .hx-mm-cards { grid-column: 1 / 9; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-content: start; }
+        .hx-mm-card { text-align: center; }
+        .hx-mm-card img { display: block; width: 100%; max-width: 220px; aspect-ratio: 16 / 9; object-fit: cover; margin: 0 auto; border-radius: 6px; background: var(--hx-grey); }
+        .hx-mm-card h3 { margin-top: 12px; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; }
+        .hx-mm-card h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+        .hx-mm-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 16px; padding-top: 6px; font-size: 14px; }
+        .hx-mm-links a { color: var(--hx-muted); text-decoration: underline 1px; text-underline-offset: 3px; }
+        .hx-mm-links a:hover { color: var(--hx-ink); text-decoration-thickness: 2px; }
+        .hx-mm-divider { grid-column: 9 / 10; justify-self: center; width: 1px; background: var(--hx-line); }
+        .hx-mm-side { grid-column: 10 / 13; }
+        @media (min-width: 1440px) { .hx-mm-cards { grid-column: 2 / 9; } .hx-mm-side { grid-column: 10 / 12; } }
+        /* link groups */
+        .hx-mm-groups { grid-column: 3 / 11; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
+        .hx-mm-title { color: var(--hx-muted); font-size: 14px; font-weight: 400; padding: 0 12px 12px; }
+        .hx-mm-list { display: grid; gap: 2px; }
+        .hx-mm-list a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 4px; font-size: 15px; font-weight: 500;
+                        transition: background-color .33s ease; }
+        .hx-mm-list a:hover, .hx-mm-list a:focus-visible { background-color: rgba(0,0,0,.05); }
+        html.svh-dark .hx-mm-list a:hover, html.svh-dark .hx-mm-list a:focus-visible { background-color: rgba(255,255,255,.135); }
+        .hx-mm-side .hx-mm-list { margin-left: -12px; }
+        /* the page behind dims and blurs a little, after a short delay */
+        .hx-mm-scrim { position: fixed; inset: 0; z-index: 40; pointer-events: none; background-color: rgba(0,0,0,0);
+                       -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0);
+                       transition: background-color .5s ease, -webkit-backdrop-filter .5s ease, backdrop-filter .5s ease; }
+        .hx-mm-scrim.open { pointer-events: auto; background-color: rgba(0,0,0,.3); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); transition-delay: .25s; }
+        html.svh-dark .hx-mm { box-shadow: 0 16px 32px rgba(0,0,0,.4); }
+        html.svh-dark .hx-mm-scrim.open { background-color: rgba(0,0,0,.5); }
+        /* while a panel is open the header reads as part of it */
+        header.hx-mm-on { box-shadow: none !important; }
+        @media (max-width: 1023px) { .hx-mm, .hx-mm-scrim { display: none; } }
+        @media (prefers-reduced-motion: reduce) {
+            .hx-mm, .hx-mm.open, .hx-mm-body { transform: none; }
+            .hx-mm-body, .hx-mm-menu, .hx-mm-menu.active { transition-duration: 0s; transition-delay: 0s; }
+        }
     </style>
 </head>
 <body class="font-sans hx">
@@ -613,16 +664,15 @@
             <!-- Logo -->
             <a href="https://svashasan.com/" class="flex-shrink-0 inline-flex items-center gap-2.5" aria-label="Svashasan Labs home">
                 <img src="../2.png" alt="" class="h-10 w-auto object-contain">
-                <span class="hx-wordmark">Svashasan Labs</span>
             </a>
             <nav class="hidden md:flex flex-1 justify-center min-w-0">
                 <ul class="hx-nav flex flex-nowrap items-center text-gray-600 font-medium text-sm lg:text-base whitespace-nowrap">
-                    <li><a href="#about" class="hx-nav-item">About Us</a></li>
-                    <li><a href="#features" class="hx-nav-item">Features</a></li>
+                    <li><a href="#about" class="hx-nav-item" data-menu="about" aria-controls="hx-mm" aria-expanded="false">About Us</a></li>
+                    <li><a href="#features" class="hx-nav-item" data-menu="features" aria-controls="hx-mm" aria-expanded="false">Features</a></li>
                     <li><a href="https://research.svashasan.com" class="hx-nav-item">Research</a></li>
-                    <li><a href="https://svashasan.com/solutions" class="hx-nav-item">Solutions</a></li>
+                    <li><a href="https://svashasan.com/solutions" class="hx-nav-item" data-menu="solutions" aria-controls="hx-mm" aria-expanded="false">Solutions</a></li>
                     <li><a href="https://svashasan.com/blog" class="hx-nav-item">Blog</a></li>
-                    <li><a href="https://svashasan.com/developer-platform" class="hx-nav-item">API</a></li>
+                    <li><a href="https://svashasan.com/developer-platform" class="hx-nav-item" data-menu="api" aria-controls="hx-mm" aria-expanded="false">API</a></li>
                     <li><a href="https://svashasan.com/model-performance" class="hx-nav-item">Models</a></li>
                 </ul>
             </nav>
@@ -665,6 +715,136 @@
             </div>
         </div>
     </header>
+    <!-- v4: panels that open under the header while Solutions, Features, API or About Us is hovered -->
+    <nav id="hx-mm" class="hx-mm" aria-label="Site menu">
+        <div class="hx-mm-body">
+            <div class="hx-mm-menu" data-menu="solutions">
+                <ul class="hx-mm-cards">
+                    <li class="hx-mm-card">
+                        <a href="https://svashasan.com/learn-more" tabindex="-1" aria-hidden="true"><img src="../redesign-assets/mega-menu/svashasan-os.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
+                        <h3>Svashasan OS</h3>
+                        <p class="hx-mm-links"><a href="https://svashasan.com/learn-more" aria-label="Learn: Svashasan OS">Learn</a><a href="https://svashasan.com/try-demo" aria-label="Try the demo: Svashasan OS">Try the demo</a></p>
+                    </li>
+                    <li class="hx-mm-card">
+                        <a href="https://svashasan.com/fsd" tabindex="-1" aria-hidden="true"><img src="../redesign-assets/mega-menu/svashasan-pilot.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
+                        <h3>Svashasan Pilot</h3>
+                        <p class="hx-mm-links"><a href="https://svashasan.com/fsd" aria-label="Learn: Svashasan Pilot">Learn</a><a href="https://svashasan.com/request-demo" aria-label="Request a demo: Svashasan Pilot">Request a demo</a></p>
+                    </li>
+                    <li class="hx-mm-card">
+                        <a href="https://svashasan.com/supervised-learning" tabindex="-1" aria-hidden="true"><img src="../redesign-assets/mega-menu/supervised-learning.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
+                        <h3>Supervised Learning</h3>
+                        <p class="hx-mm-links"><a href="https://svashasan.com/supervised-learning" aria-label="Learn: Supervised Learning">Learn</a><a href="https://research.svashasan.com" aria-label="Research: Supervised Learning">Research</a></p>
+                    </li>
+                    <li class="hx-mm-card">
+                        <a href="https://svashasan.com/solutions/modules" tabindex="-1" aria-hidden="true"><img src="../redesign-assets/mega-menu/modules.jpg" alt="" width="480" height="270" loading="lazy" decoding="async"></a>
+                        <h3>Modules</h3>
+                        <p class="hx-mm-links"><a href="https://svashasan.com/solutions/modules" aria-label="Learn: Modules">Learn</a><a href="https://svashasan.com/solutions" aria-label="All solutions: Modules">All solutions</a></p>
+                    </li>
+                </ul>
+                <span class="hx-mm-divider" aria-hidden="true"></span>
+                <div class="hx-mm-side">
+                    <ul class="hx-mm-list">
+                        <li><a href="https://svashasan.com/solutions">Solutions overview</a></li>
+                        <li><a href="https://svashasan.com/autopilot-and-supervised-learning">Autopilot</a></li>
+                        <li><a href="https://svashasan.com/try-demo">Try the Demo</a></li>
+                        <li><a href="https://svashasan.com/view-demo">View Telemetry</a></li>
+                        <li><a href="https://svashasan.com/request-demo">Request a Demo</a></li>
+                        <li><a href="https://svashasan.com/support">Help Centre</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="hx-mm-menu" data-menu="features">
+                <div class="hx-mm-groups">
+                    <div>
+                        <p class="hx-mm-title">Features</p>
+                        <ul class="hx-mm-list">
+                            <li><a href="https://svashasan.com/autopilot-and-supervised-learning">Autopilot</a></li>
+                            <li><a href="https://svashasan.com/navigation-and-maps">Navigation &amp; Maps</a></li>
+                            <li><a href="https://svashasan.com/smart-energy-management">Smart Energy</a></li>
+                            <li><a href="https://svashasan.com/security-features">Security</a></li>
+                            <li><a href="https://svashasan.com/dashcam-and-sentry-mode">Dashcam &amp; Sentry Mode</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="hx-mm-title">Svashasan OS</p>
+                        <ul class="hx-mm-list">
+                            <li><a href="https://svashasan.com/learn-more">Learn more</a></li>
+                            <li><a href="https://svashasan.com/fsd">Svashasan Pilot</a></li>
+                            <li><a href="https://svashasan.com/supervised-learning">Supervised Learning</a></li>
+                            <li><a href="#features">Key features</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="hx-mm-title">See it working</p>
+                        <ul class="hx-mm-list">
+                            <li><a href="https://svashasan.com/try-demo">Try the Demo</a></li>
+                            <li><a href="https://svashasan.com/view-demo">View Telemetry</a></li>
+                            <li><a href="https://svashasan.com/request-demo">Request a Demo</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="hx-mm-menu" data-menu="api">
+                <div class="hx-mm-groups">
+                    <div>
+                        <p class="hx-mm-title">Developers</p>
+                        <ul class="hx-mm-list">
+                            <li><a href="https://svashasan.com/developer-platform">Developer Platform</a></li>
+                            <li><a href="https://svashasan.com/api-docs">API Docs</a></li>
+                            <li><a href="https://svashasan.com/api-features">API Features</a></li>
+                            <li><a href="https://svashasan.com/getting-started">Getting Started</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="hx-mm-title">Models</p>
+                        <ul class="hx-mm-list">
+                            <li><a href="https://svashasan.com/model-performance">Model Performance</a></li>
+                            <li><a href="https://svashasan.com/view-capabilities">Capabilities &amp; Metrics</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="hx-mm-title">Research</p>
+                        <ul class="hx-mm-list">
+                            <li><a href="https://research.svashasan.com">Research</a></li>
+                            <li><a href="#supervised-learning">Supervised learning architecture</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="hx-mm-menu" data-menu="about">
+                <div class="hx-mm-groups">
+                    <div>
+                        <p class="hx-mm-title">Company</p>
+                        <ul class="hx-mm-list">
+                            <li><a href="#about">About Svashasan Labs</a></li>
+                            <li><a href="https://svashasan.com/ceo">Founder</a></li>
+                            <li><a href="https://svashasan.com/partners">Partners</a></li>
+                            <li><a href="https://svashasan.com/careers">Careers</a></li>
+                            <li><a href="https://svashasan.com/media-kit">Media Kit</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="hx-mm-title">News</p>
+                        <ul class="hx-mm-list">
+                            <li><a href="https://svashasan.com/blog">Newsroom</a></li>
+                            <li><a href="#achievements">Achievements</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="hx-mm-title">Support</p>
+                        <ul class="hx-mm-list">
+                            <li><a href="https://svashasan.com/support">Help Centre</a></li>
+                            <li><a href="https://svashasan.com/request-demo">Request a Demo</a></li>
+                            <li><a href="https://svashasan.com/my-account">My Account</a></li>
+                            <li><a href="https://svashasan.com/privacy-and-data-requests">Privacy &amp; Data Requests</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="hx-mm-scrim" aria-hidden="true"></div>
+
 
     <!-- Mobile Navigation Overlay (Full Screen) -->
     <div id="mobile-menu" class="fixed inset-0 bg-white z-40 flex flex-col justify-center items-center">
@@ -693,7 +873,7 @@
                     <h1 id="hero-title" class="hx-display mt-5" style="font-size: clamp(3.2rem, 12vw, 10rem);">Svashasan OS</h1>
                     <p class="mt-5 text-xl md:text-[1.75rem] leading-tight" style="letter-spacing: -0.02em; color: rgba(255,255,255,.9);">The Future of Electric Vehicle Operating Systems</p>
                     <div class="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
-                        <a href="https://svashasan.com/request-demo" class="hx-btn hx-btn-brand">Request Demo</a>
+                        <a href="https://svashasan.com/request-demo" class="hx-btn hx-btn-blue">Request Demo</a>
                         <a href="https://svashasan.com/learn-more.html" class="hx-btn hx-btn-ghost">Learn More</a>
                     </div>
                 </div>
@@ -712,7 +892,7 @@
                     <h2 class="hx-story-word" data-anim="words-down">Drivers</h2>
                     <p class="hx-story-accent mt-3" data-anim="words-x">Support and engagement</p>
                     <p class="hx-story-sub mt-6 max-w-xl" data-anim="lines">One Svashasan Account, and help when you need it.</p>
-                    <p class="mt-8"><a href="#drivers" class="hx-btn hx-btn-brand hx-pop">For drivers</a></p>
+                    <p class="mt-8"><a href="#drivers" class="hx-btn hx-btn-blue hx-pop">For drivers</a></p>
                 </div>
             </div>
 
@@ -721,7 +901,7 @@
                     <h2 class="hx-story-word" data-anim="words-down">OEMs</h2>
                     <p class="hx-story-accent mt-3" data-anim="words-x">Adopt our infotainment</p>
                     <p class="hx-story-sub mt-6 max-w-xl" data-anim="lines">The Svashasan OS in-vehicle experience, licensed for your vehicles.</p>
-                    <p class="mt-8"><a href="#oems" class="hx-btn hx-btn-brand hx-pop">For OEMs</a></p>
+                    <p class="mt-8"><a href="#oems" class="hx-btn hx-btn-blue hx-pop">For OEMs</a></p>
                 </div>
             </div>
 
@@ -750,7 +930,7 @@
                         <div class="hx-rule grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-2 py-5"><dt class="hx-mono" style="color: #fff;">Support</dt><dd class="hx-body">Help when you need it, from the <a href="https://svashasan.com/support" class="hx-link">Help Centre</a> or by email.</dd></div>
                     </dl>
                     <div class="mt-8 flex flex-col sm:flex-row gap-3">
-                        <a href="https://svashasan.com/signup" class="hx-btn hx-btn-brand">Create your account</a>
+                        <a href="https://svashasan.com/signup" class="hx-btn hx-btn-blue">Create your account</a>
                         <a href="https://svashasan.com/support" class="hx-btn hx-btn-ghost">Get support</a>
                     </div>
                 </div>
@@ -771,7 +951,7 @@
                         <div class="hx-rule py-5"><p class="font-medium">Developer Friendly</p><p class="hx-body mt-1 text-sm">Open APIs for third-party app development and customization.</p></div>
                     </div>
                     <div class="mt-8 flex flex-col sm:flex-row gap-3">
-                        <a href="https://svashasan.com/request-demo" class="hx-btn hx-btn-brand">Request Demo</a>
+                        <a href="https://svashasan.com/request-demo" class="hx-btn hx-btn-blue">Request Demo</a>
                         <a href="https://svashasan.com/solutions" class="hx-btn hx-btn-ghost">Explore solutions</a>
                     </div>
                     <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 hx-mono"><a href="#faq-licensing" data-open-faq class="hx-link">Licensing model <span aria-hidden="true">&rarr;</span></a><a href="#faq-safety" data-open-faq class="hx-link">Safety &amp; compliance <span aria-hidden="true">&rarr;</span></a></p>
@@ -805,7 +985,7 @@
                         <span class="hx-sr">Automotive research in simulation, supervised learning, sensor fusion, safety and V2V connectivity</span>
                         <span aria-hidden="true">Automotive research in<br><span class="hx-rot" id="rot"><span class="on">simulation</span><span>supervised learning</span><span>sensor fusion</span><span>safety</span><span>V2V connectivity</span></span></span>
                     </h2>
-                    <p class="mt-10"><a href="https://research.svashasan.com" class="hx-btn hx-btn-brand">Explore our research</a></p>
+                    <p class="mt-10"><a href="https://research.svashasan.com" class="hx-btn hx-btn-blue">Explore our research</a></p>
                 </div>
             </div>
         </div>
@@ -1043,11 +1223,11 @@
     <section id="contact" class="hx-band hx-main py-24 md:py-32">
         <div class="hx-wrap grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-16 items-end">
             <div class="hx-reveal">
-                <p class="hx-mono" style="color: #fff;">Contact</p>
+                <p class="hx-mono" style="color: rgba(255,255,255,.85);">Contact</p>
                 <h2 data-split class="hx-display mt-5" style="font-size: clamp(3rem, 8vw, 6.5rem);">Contact Us</h2>
             </div>
             <div class="hx-reveal">
-                <p class="text-lg leading-relaxed" style="color: rgba(255,255,255,.92);">Interested in learning more about Svashasan Labs or exploring partnership opportunities? Reach out to us!</p>
+                <p class="text-lg leading-relaxed" style="color: rgba(255,255,255,.88);">Interested in learning more about Svashasan Labs or exploring partnership opportunities? Reach out to us!</p>
                 <p class="mt-5 text-lg">Email: <a href="mailto:namaste@svashasan.com" class="font-medium underline underline-offset-4">namaste@svashasan.com</a></p>
                 <div class="mt-8 flex flex-col sm:flex-row gap-3">
                     <a href="https://svashasan.com/request-demo" class="hx-btn hx-btn-white">Request Demo</a>
@@ -1380,15 +1560,26 @@
         })();
     </script>
     <script>
-    /* v4 header: one highlight glides between the header buttons.
-       First button hovered: it fades in there. Next buttons: it slides and resizes to them (.5s cubic-bezier(.75,0,0,1)).
-       Pointer leaves the header: it fades out. Also follows keyboard focus; off on touch screens; no sliding with reduced motion. */
+    /* v4 header, modelled on the reference.
+       1. One highlight glides between the header buttons: it fades in on the first button hovered, slides and resizes to the next
+          (.5s cubic-bezier(.75,0,0,1)) and fades out when the pointer leaves the header.
+       2. Hovering Solutions, Features, API or About Us opens a full-width panel under the header; another of those buttons
+          cross-fades the panel to its menu; a plain link (Research, Blog, Models), the icons or the logo close it, and so does
+          leaving the header and the panel, Escape, a click on the dimmed page, or scrolling.
+       Panels need a wide screen and a mouse; keyboard: ArrowDown on a menu button opens its panel and moves into it. */
     (() => {
       const hdr = document.querySelector('header');
       if (!hdr) return;
       const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const wide = window.matchMedia('(min-width: 1024px)');
       const still = window.matchMedia('(prefers-reduced-motion: reduce)');
       const ITEMS = '.hx-nav-item, .header-right-group > a, .header-right-group > button, .header-right-group > .lang-switch--header';
+      const panel = document.getElementById('hx-mm');
+      const scrim = document.querySelector('.hx-mm-scrim');
+      const menus = panel ? [...panel.querySelectorAll('.hx-mm-menu')] : [];
+      const triggers = [...hdr.querySelectorAll('.hx-nav-item[data-menu]')];
+
+      /* ---- gliding highlight ---- */
       const glow = document.createElement('span');
       glow.className = 'hx-glow';
       glow.setAttribute('aria-hidden', 'true');
@@ -1398,32 +1589,88 @@
       let cur = null;
       const place = (el, slide) => {
         const h = hdr.getBoundingClientRect(), r = el.getBoundingClientRect();
-        if (!r.width) return hide();
+        if (!r.width) return hideGlow();
         set('--hl-t', slide && !still.matches ? '.5s cubic-bezier(.75,0,0,1)' : 'opacity .5s ease, visibility 0s 0s');
         set('--hl-o', '1'); set('--hl-v', 'visible');
         set('--hl-x', (r.left - h.left) + 'px'); set('--hl-y', (r.top - h.top) + 'px');
         set('--hl-w', r.width + 'px'); set('--hl-h', r.height + 'px');
         cur = el;
       };
-      const hide = () => {
+      const hideGlow = () => {
         set('--hl-t', 'opacity .5s ease, visibility 0s .5s'); set('--hl-o', '0'); set('--hl-v', 'hidden');
         cur = null;
       };
+
+      /* ---- panel ---- */
+      let active = null, openedAt = 0, clearTimer = 0;
+      const openMenu = id => {
+        if (!panel || !wide.matches) return;
+        clearTimeout(clearTimer);
+        panel.style.setProperty('--hx-mm-top', hdr.offsetHeight + 'px');
+        menus.forEach(m => m.classList.toggle('active', m.dataset.menu === id));
+        triggers.forEach(t => t.setAttribute('aria-expanded', String(t.dataset.menu === id)));
+        if (!active) { openedAt = window.scrollY; }
+        panel.classList.add('open'); scrim.classList.add('open'); hdr.classList.add('hx-mm-on');
+        active = id;
+      };
+      const closeMenu = () => {
+        if (!active) return;
+        panel.classList.remove('open'); scrim.classList.remove('open'); hdr.classList.remove('hx-mm-on');
+        triggers.forEach(t => t.setAttribute('aria-expanded', 'false'));
+        active = null;
+        clearTimer = setTimeout(() => { if (!active) menus.forEach(m => m.classList.remove('active')); }, 500);
+      };
+      const inside = (node, root) => !!(node && root && root.contains(node));
+
       const itemOf = t => { const el = t && t.closest ? t.closest(ITEMS) : null; return el && hdr.contains(el) ? el : null; };
       hdr.addEventListener('mouseover', e => {
         if (!fine.matches) return;
+        if (e.target.closest && e.target.closest('header a[aria-label="Svashasan Labs home"]')) closeMenu();
         const el = itemOf(e.target);
-        if (el && el !== cur) place(el, cur !== null);
+        if (!el || el === cur) return;
+        place(el, cur !== null);
+        if (el.dataset.menu) openMenu(el.dataset.menu); else closeMenu();
       });
-      hdr.addEventListener('mouseleave', () => { if (cur) hide(); });
+      hdr.addEventListener('mouseleave', e => {
+        if (active && inside(e.relatedTarget, panel)) return;   /* moving down into the panel: keep it, and the highlight */
+        closeMenu(); if (cur) hideGlow();
+      });
+      if (panel) panel.addEventListener('mouseleave', e => {
+        if (inside(e.relatedTarget, hdr)) return;
+        closeMenu(); hideGlow();
+      });
+      if (scrim) scrim.addEventListener('click', () => { closeMenu(); hideGlow(); });
+
+      /* keyboard */
       hdr.addEventListener('focusin', e => {
         const el = itemOf(e.target);
-        if (el && e.target.matches(':focus-visible')) place(el, cur !== null);
+        if (el && e.target.matches(':focus-visible')) { place(el, cur !== null); if (active && el.dataset.menu !== active) closeMenu(); }
+      });
+      hdr.addEventListener('keydown', e => {
+        const el = e.target.closest && e.target.closest('.hx-nav-item[data-menu]');
+        if (e.key === 'ArrowDown' && el && wide.matches) {
+          e.preventDefault(); openMenu(el.dataset.menu);
+          const first = panel.querySelector('.hx-mm-menu.active a'); if (first) first.focus();
+        }
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape' || !active) return;
+        const back = triggers.find(t => t.dataset.menu === active);
+        closeMenu(); hideGlow(); if (back && inside(document.activeElement, panel)) back.focus();
+      });
+      document.addEventListener('focusin', e => {
+        if (active && !inside(e.target, panel) && !inside(e.target, hdr)) { closeMenu(); hideGlow(); }
       });
       hdr.addEventListener('focusout', e => {
-        if (!itemOf(e.relatedTarget) && !hdr.matches(':hover')) hide();
+        if (!itemOf(e.relatedTarget) && !inside(e.relatedTarget, panel) && !hdr.matches(':hover') && !active) hideGlow();
       });
-      const remeasure = () => { if (cur) place(cur, false); };
+
+      window.addEventListener('scroll', () => { if (active && Math.abs(window.scrollY - openedAt) > 40) { closeMenu(); hideGlow(); } }, { passive: true });
+      const remeasure = () => {
+        if (!wide.matches) closeMenu();
+        if (cur) place(cur, false);
+        if (active) panel.style.setProperty('--hx-mm-top', hdr.offsetHeight + 'px');
+      };
       window.addEventListener('resize', remeasure);
       if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', remeasure);
     })();

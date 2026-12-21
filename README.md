@@ -8,6 +8,6 @@ The pages are marked noindex; analytics are not loaded.
 | v1 | https://svashasan.github.io/web-demo/ | Monochrome, numbered sections, research-site feel |
 | v2 | https://svashasan.github.io/web-demo/v2/ | Between svashasan.com/try-demo and svashasan.com/solutions: video hero, spectrum panel, audience chips, white cards, navy contact band |
 | v3 | https://svashasan.github.io/web-demo/v3/ | Editorial, in the lotus-logo palette (orange, red-orange, crimson, magenta, plum), with scroll choreography: a pinned story over the drive video (scenes scrubbed by scroll), word-masked headings, a pinned orbit of research images, rising media cards, drag carousel, header that hides on scroll; static for reduced motion |
-| v4 | https://svashasan.github.io/web-demo/v4/ | v3 with a new header hover: one highlight glides from button to button across the header links and icons (also follows keyboard focus; off on touch screens; no sliding with reduced motion) |
+| v4 | https://svashasan.github.io/web-demo/v4/ | v3's layout and scroll choreography in the svashasan.com blue palette, logo without the wordmark, and a new header: one highlight glides between the header buttons, and Solutions, Features, API and About Us open a full-width panel under the header on hover (cards and links from the site's own pages; also opens with ArrowDown, closes with Escape; mouse and wide screens only) |
 
 All versions share the images and scripts at the repository root.
