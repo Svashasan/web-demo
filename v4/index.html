@@ -661,9 +661,11 @@
         /* v4: Contact Us on the light background of the current svashasan.com landing page (Tailwind bg-gray-100) */
         .hx-band.hx-band-light { background: #f3f4f6; color: var(--hx-ink); }
         html.svh-dark .hx-band.hx-band-light { background: #1b1e25; }
-        .hx-band-light .hx-btn-ghost { border-color: rgba(17,24,39,.5); color: var(--hx-ink); }
-        html.svh-dark .hx-band-light .hx-btn-ghost { border-color: rgba(255,255,255,.4); }
-        .hx-band-light .hx-btn-ghost:hover, html.svh-dark .hx-band-light .hx-btn-ghost:hover { border-color: var(--hx-ink); }
+        /* buttons in the page's blue: Request Demo solid (hx-btn-blue), Email us outlined */
+        .hx-band-light .hx-btn-ghost { border-color: #2563eb; color: #2563eb; }
+        .hx-band-light .hx-btn-ghost:hover { border-color: #1d4ed8; color: #1d4ed8; }
+        html.svh-dark .hx-band-light .hx-btn-ghost { border-color: #60a5fa; color: #60a5fa; }
+        html.svh-dark .hx-band-light .hx-btn-ghost:hover { border-color: #93c5fd; color: #93c5fd; }
     </style>
 </head>
 <body class="font-sans hx">
@@ -1342,7 +1344,7 @@
                 <p class="text-lg leading-relaxed" style="color: var(--hx-body);">Interested in learning more about Svashasan Labs or exploring partnership opportunities? Reach out to us!</p>
                 <p class="mt-5 text-lg">Email: <a href="mailto:namaste@svashasan.com" class="font-medium underline underline-offset-4">namaste@svashasan.com</a></p>
                 <div class="mt-8 flex flex-col sm:flex-row gap-3">
-                    <a href="https://svashasan.com/request-demo" class="hx-btn hx-btn-ink">Request Demo</a>
+                    <a href="https://svashasan.com/request-demo" class="hx-btn hx-btn-blue">Request Demo</a>
                     <a href="mailto:namaste@svashasan.com" class="hx-btn hx-btn-ghost">Email us</a>
                 </div>
             </div>
