@@ -657,6 +657,14 @@
             .hx-mm-body, .hx-mm-menu, .hx-mm-menu.active { transition-duration: 0s; transition-delay: 0s; }
         }
     </style>
+    <style id="home-v4-contact">
+        /* v4: Contact Us on the light background of the current svashasan.com landing page (Tailwind bg-gray-100) */
+        .hx-band.hx-band-light { background: #f3f4f6; color: var(--hx-ink); }
+        html.svh-dark .hx-band.hx-band-light { background: #1b1e25; }
+        .hx-band-light .hx-btn-ghost { border-color: rgba(17,24,39,.5); color: var(--hx-ink); }
+        html.svh-dark .hx-band-light .hx-btn-ghost { border-color: rgba(255,255,255,.4); }
+        .hx-band-light .hx-btn-ghost:hover, html.svh-dark .hx-band-light .hx-btn-ghost:hover { border-color: var(--hx-ink); }
+    </style>
 </head>
 <body class="font-sans hx">
 
@@ -1324,17 +1332,17 @@
     </main>
 
     <!-- Contact: warm band -->
-    <section id="contact" class="hx-band hx-main py-24 md:py-32">
+    <section id="contact" class="hx-band hx-band-light hx-main py-24 md:py-32">
         <div class="hx-wrap grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-16 items-end">
             <div class="hx-reveal">
-                <p class="hx-mono" style="color: rgba(255,255,255,.85);">Contact</p>
+                <p class="hx-mono" style="color: var(--hx-body);">Contact</p>
                 <h2 data-split class="hx-display mt-5" style="font-size: clamp(3rem, 8vw, 6.5rem);">Contact Us</h2>
             </div>
             <div class="hx-reveal">
-                <p class="text-lg leading-relaxed" style="color: rgba(255,255,255,.88);">Interested in learning more about Svashasan Labs or exploring partnership opportunities? Reach out to us!</p>
+                <p class="text-lg leading-relaxed" style="color: var(--hx-body);">Interested in learning more about Svashasan Labs or exploring partnership opportunities? Reach out to us!</p>
                 <p class="mt-5 text-lg">Email: <a href="mailto:namaste@svashasan.com" class="font-medium underline underline-offset-4">namaste@svashasan.com</a></p>
                 <div class="mt-8 flex flex-col sm:flex-row gap-3">
-                    <a href="https://svashasan.com/request-demo" class="hx-btn hx-btn-white">Request Demo</a>
+                    <a href="https://svashasan.com/request-demo" class="hx-btn hx-btn-ink">Request Demo</a>
                     <a href="mailto:namaste@svashasan.com" class="hx-btn hx-btn-ghost">Email us</a>
                 </div>
             </div>
