@@ -449,7 +449,7 @@
         .hx5-tl:hover { text-decoration: underline; text-underline-offset: 3px; }
 
         /* pill buttons */
-        .hx5-pill { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 20px; border-radius: 9999px;
+        .hx5-pill { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 20px; border-radius: 8px;
                     font-family: var(--sans); font-size: 1rem; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer;
                     transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .15s ease; }
         .hx5-pill:active { transform: scale(.98); }
@@ -472,9 +472,9 @@
                                    gap: 12px; padding: 0 44px 0 12px; background: #111827; color: #fff; font-family: var(--sans); font-size: .875rem; transition: transform .3s ease-out; }
         html.svh-dark .hx5-bar { background: #1f2430; }
         .hx5-bar p { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .hx5-bar-btn { flex: none; background: #fff; color: #111827; border-radius: 9999px; padding: 6px 14px; font-size: .8125rem; line-height: 1; white-space: nowrap; transition: opacity .15s ease; }
+        .hx5-bar-btn { flex: none; background: #fff; color: #111827; border-radius: 6px; padding: 6px 14px; font-size: .8125rem; line-height: 1; white-space: nowrap; transition: opacity .15s ease; }
         .hx5-bar-btn:hover { opacity: .88; }
-        .hx5-bar-x { position: absolute; right: 4px; top: 2px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9999px; color: rgba(255,255,255,.65); transition: color .15s, background-color .15s; }
+        .hx5-bar-x { position: absolute; right: 4px; top: 2px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 8px; color: rgba(255,255,255,.65); transition: color .15s, background-color .15s; }
         .hx5-bar-x:hover { color: #fff; background: rgba(255,255,255,.1); }
         @media (max-width: 400px) { html.hx5-bar-on .hx5-bar { font-size: .8125rem; gap: 8px; } }
 
@@ -527,7 +527,7 @@
         .hx5-hero-copy .hx5-h1 { margin-top: 14px; color: var(--ink); }
         .hx5-hero-copy .hx5-h1-sub { margin-top: 10px; }
         .hx5-hero-copy .hx5-btns { margin-top: 28px; }
-        .hx5-vbtn { position: absolute; right: 16px; bottom: 16px; z-index: 3; width: 40px; height: 40px; border-radius: 9999px; display: grid; place-items: center;
+        .hx5-vbtn { position: absolute; right: 16px; bottom: 16px; z-index: 3; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
                     color: #fff; background: rgba(9,11,15,.4); border: 1px solid rgba(255,255,255,.28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background-color .2s; }
         .hx5-vbtn:hover { background: rgba(9,11,15,.65); }
         @media (min-width: 1024px) {
@@ -716,8 +716,6 @@
         .hx5-contact .mail a { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
         .hx5-contact .hx5-btns { justify-content: center; margin-top: 32px; }
 
-        /* telemetry shortcut as a pill */
-        #telemetry-btn a { border-radius: 9999px !important; }
 
         /* ---------- scroll reveals ---------- */
         .hx-anim [data-r] { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); }
